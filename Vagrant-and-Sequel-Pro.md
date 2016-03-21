@@ -8,3 +8,5 @@ If you're using Sequel Pro (OS X) on your Host machine, you'll want to use the f
 * *SSH User:* `vagrant`
 * *SSH Password:* `vagrant`
 * *SSH Port:* `2222`
+
+**Note:** If you destroy your box and create a new one in its place, Sequel Pro might give cryptic errors like "Tunnel Closed Unexpectedly." in this event, you need to go to your `~/.ssh/known_hosts` file, and clear the line referencing `127.0.0.1:2222`. It may not look exactly like this. The next time you connect in Sequel Pro, it'll mention an unknown fingerprint, which you'll confirm, and then it should work again.
