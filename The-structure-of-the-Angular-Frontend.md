@@ -60,6 +60,62 @@ This is a reduction of the actual `index.html`, but it shows the most critical p
     - Then, Angular libraries
     - Last, your Controllers
 
-If you forget to add a controller file here, your controller won't automatically work and neither will your routes.
+*Nota Bene:* If you forget to add a controller file here, your controller won't automatically work and neither will your routes. If you include JS out of order, you'll get cryptic error messages in your Web Inspector.
 
+## app.js
 
+The `app` file is the glue of your Angular project. In simpler apps, you could put all the controllers right into this file, and **most online tutorials may show this format. Avoid it.** Our `app.js` is much more minimal, and all it does is define library and controller dependencies.
+
+```js
+'use strict';
+
+// create the app, which is just another Angular module
+// with a special name that we pick (our app identifier).
+// The first argument to angular.module is the name,
+// and the second is the dependency array.
+
+var app =
+angular.module('myApp', [
+    'ng____',
+    'ng____',               // your library dependencies
+    'ng____',
+    'myApp.FirstView',
+    'myApp.SecondView',     // your controller dependencies
+    'myApp.ThirdView'
+])
+
+// Note that the previous line has no semicolon, and the
+// next has no beginning. Angular lets us conveniently
+// chain functions like 'module', creating the module,
+// followed by 'config', which configures the returned
+// module.
+
+// This config statement takes one argument: an array
+// called a dependency injection array. This follows
+// the following form:
+//
+// [ 'dependency1', 'dependency2', ... , function(dependency1, dependency2) { } ]
+//
+// where the first `n` array elements are strings with the names of your
+// dependencies and the last element is an anonymous function whose arguments
+// match the strings in name, number, and order.
+
+// What we're doing is injecting the $routeProvider from ngRoute (to handle
+// page routing) and telling it only one thing: if no known route is given,
+// redirect to the root route '/'. We haven't set other routes yet, but when
+// we do, they will be added into the rules list, with this being the 'fallback'
+// or 'default' rule.
+
+.config(['$routeProvider', function($routeProvider) {
+        $routeProvider.otherwise({ redirectTo: '/' });
+}])
+
+// Lastly, we're defining an Angular value dependency called `settings` that
+// can be injected into controllers just like any other dependency, and
+// we're providing it some useful configurations that we want to be available
+// throughout the app.
+
+.value('settings',{
+    'baseURI': 'http://pond.dev/'
+});
+```
