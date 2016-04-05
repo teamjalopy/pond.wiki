@@ -34,10 +34,15 @@ This may seem overwhelming at first, but it is an attempt to avoid an extremely 
 <head> ... </head>
 <body ng-app="myApp">
 
-    <!-- script includes -->
-    <script src="app/lib/angular-_____.js"></script>
-    <!-- et cetera -->
+    <div ng-view></div>
+    
+    <!-- first, Angular itself -->
     <script src="app/lib/angular.js"></script>
+    <!-- then, Angular libraries -->
+    <script src="app/lib/angular-_____.js"></script>
+    <script src="app/lib/angular-_____.js"></script>
+    ...
+    ...
     <!-- controllers -->
     <script src="app/FirstView/FirstController.js"></script>
     <script src="app/SecondView/SecondController.js"></script>
@@ -45,3 +50,16 @@ This may seem overwhelming at first, but it is an attempt to avoid an extremely 
 </body>
 </html>
 ```
+
+This is a reduction of the actual `index.html`, but it shows the most critical points for making it work with Angular.
+
+- Defining a container element, in this case, `<body>`, as the app scope by giving it the `ng-app="myApp"` property, where `myApp` is our app identifier,
+- Having an element serve as the `ngView` container by giving it the `ng-view` property
+- Including all the necessary Javascript:
+    - First, Angular itself
+    - Then, Angular libraries
+    - Last, your Controllers
+
+If you forget to add a controller file here, your controller won't automatically work and neither will your routes.
+
+
