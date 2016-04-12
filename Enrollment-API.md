@@ -1,0 +1,57 @@
+# Structure
+
+This API deals with `Enrollment` records in the `enrollments` table. The structure of an `Enrollment` record roughly follows this structure (subject to change):
+
+- **id:** the identifier of the enrollment record
+- **lesson_id:** the corresponding lesson for which the student is enrolled.
+- **student_id:** a user (student, by business logic) who is enrolled in the given lesson
+- **current_module:** the module which the student has yet to complete in the lesson
+- **complete:** whether or not the lesson, as a whole, has been completed
+- **created_at** & **updated_at:** self-explanatory timestamps.
+
+# API Endpoints
+
+Enrollment records are not usually exposed directly as a resource, but are used as a means by which we can get the lessons for which a student is enrolled. Note that the structure of these objects closely resembles, but is not equivalent to, the `Pond\Lesson` model structure. The following endpoints are valid given proper headers and bodies:
+
+## User's Enrolled Lessons Collection
+
+### `GET /api/users/{user_id}/enrolled`
+Retrieves the list of lessons in which the referenced user is enrolled.
+
+**Parameters:** 
+- `user_id` is either:
+ - the related user's ID, or
+ - the string `me`, for the token-bearing user
+
+**Request:**
+- `Content-Type: application/json`
+- `Authorization: Bearer <token>`
+
+**Response:**
+- **Case:** Good Input
+```
+HTTP/1.1 200 OK
+```
+```json
+{
+   "status": "success",
+   "data": {},
+   "message": "Here are all the user's lessons"
+}
+```
+- **Case:** Not authenticated
+```
+HTTP/1.1 401 Unauthorized
+```
+- **Case:** Given user does not exist
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "status": "error",
+    "data": {},
+    "type": "InvalidUser",
+    "message": "User not found."
+}
+```
