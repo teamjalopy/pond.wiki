@@ -34,9 +34,29 @@ HTTP/1.1 200 OK
 ```
 ```json
 {
-   "status": "success",
-   "data": {},
-   "message": "Here are all the user's lessons"
+    "status": "success",
+    "data": [
+        {
+            "id": 1,
+            "name": "Test",
+            "published": true,
+            "created_at": null,
+            "updated_at": null,
+            "creator": {
+                "id": 1,
+                "email": "mail@me.com",
+                "name": "Teacher Name",
+                "validated": true,
+                "is_teacher": true,
+                "is_student": false
+            },
+            "pivot": {
+                "student_id": 1,
+                "lesson_id": 1
+            }
+        }
+    ],
+    "message": "Here are this user's enrolled lessons"
 }
 ```
 - **Case:** Not authenticated
