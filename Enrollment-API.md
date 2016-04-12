@@ -107,7 +107,8 @@ HTTP/1.1 409 Conflict
 ```
 HTTP/1.1 401 Unauthorized
 ```
-- **Case:** Given user does not exist
+- **Case:** At least one user does not exist
 ```
 HTTP/1.1 404 Not Found
 ```
+**Nota Bene:** any one of these breaking cases _should_ rollback the batch enrollment transaction, i.e. if the Request contains an array of fifty user emails and the fiftieth email is invalid, the first 49 users _should not_ be enrolled, as an attempt to retry after fixing the email would otherwise result in the `Conflict` case.
