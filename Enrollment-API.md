@@ -75,3 +75,39 @@ HTTP/1.1 404 Not Found
     "message": "User not found."
 }
 ```
+
+## Lesson's Enrolled Students Collection
+
+### `POST /api/lessons/{lesson_id}/students`
+Enrolls student(s) in a lesson. Requires the authenticated user to be the authoring teacher and for the target user(s) to be of student type.
+
+**Parameters:** 
+- `lesson_id` is the ID of the Lesson
+
+**Request:**
+- `Content-Type: application/json`
+- `Authorization: Bearer <token>`
+
+```json
+{
+    "emails": ["student1@mail.com", "student2@mail.com"]
+}
+```
+
+**Response:**
+- **Case:** Good Input - `emails` is an array of one or more valid email addresses which belong to users who are students, and authenticated user is the authoring teacher.
+```
+HTTP/1.1 200 OK
+```
+- **Case:** At least one user is already enrolled
+```
+HTTP/1.1 409 Conflict
+```
+- **Case:** Not authenticated
+```
+HTTP/1.1 401 Unauthorized
+```
+- **Case:** Given user does not exist
+```
+HTTP/1.1 404 Not Found
+```
