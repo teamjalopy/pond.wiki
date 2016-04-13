@@ -49,3 +49,26 @@ HTTP/1.1 404 Not Found
     "message": "User not found."
 }
 ```
+## Individual quizzes
+
+### `GET /api/lessons/{lesson_id}/quizzes/{quiz_id}`
+Retrieves a specific quiz for a lesson
+HTTP/1.1 200 OK
+```
+```json
+{
+    "status": "success",
+    "data": [
+        {
+            "id": 1,
+            "created_at": null,
+            "updated_at": null,
+            
+        }
+    ],
+    "message": "You have started a new quiz."
+}
+```
+
+ 
+
