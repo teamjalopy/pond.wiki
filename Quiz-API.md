@@ -67,7 +67,26 @@ HTTP/1.1 200 OK
             
         }
     ],
-    "message": "You have started a new quiz."
+    "message": "Here is the quiz."
+}
+```
+### `PUT /api/lessons/{lesson_id}/quizzes/{quiz_id}`
+Update a specific quiz.
+```
+HTTP/1.1 200 OK
+```
+```json
+{
+    "status": "success",
+    "data": [
+        {
+            "id": 1,
+            "created_at": null,
+            "updated_at": "just now",
+            
+        }
+    ],
+    "message": "The quiz has been updated."
 }
 ```
 
