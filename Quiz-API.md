@@ -53,6 +53,7 @@ HTTP/1.1 404 Not Found
 
 ### `GET /api/lessons/{lesson_id}/quizzes/{quiz_id}`
 Retrieves a specific quiz for a lesson
+```
 HTTP/1.1 200 OK
 ```
 ```json
