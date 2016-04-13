@@ -99,10 +99,6 @@ Enrolls student(s) in a lesson. Requires the authenticated user to be the author
 ```
 HTTP/1.1 200 OK
 ```
-- **Case:** At least one user is already enrolled
-```
-HTTP/1.1 409 Conflict
-```
 - **Case:** Not authenticated
 ```
 HTTP/1.1 401 Unauthorized
@@ -111,4 +107,4 @@ HTTP/1.1 401 Unauthorized
 ```
 HTTP/1.1 404 Not Found
 ```
-**Nota Bene:** any one of these breaking cases _should_ rollback the batch enrollment transaction, i.e. if the Request contains an array of fifty user emails and the fiftieth email is invalid, the first 49 users _should not_ be enrolled, as an attempt to retry after fixing the email would otherwise result in the `Conflict` case.
+**Nota Bene:** any one of these breaking cases _should_ rollback the batch enrollment transaction, i.e. if the Request contains an array of fifty user emails and the fiftieth email is invalid, the first 49 users _should not_ be enrolled, as an attempt to retry after fixing the email would otherwise result in a conflict case.
