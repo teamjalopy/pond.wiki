@@ -3,7 +3,7 @@
 ## Quizzes Collection for a Lesson
 
 ### `POST /api/lessons/{lesson_id}/quizzes`
-Creates a new quiz in the quizzes collection for a lesson. Requires user authentication and a valid lesson id.
+Creates a new quiz in the quizzes collection for a lesson. Requires user authentication and a valid lesson id. Receives "name" and "order" that are inherited from the modules table.
 
 **Parameters:** 
 - lesson_id
@@ -111,7 +111,7 @@ HTTP/1.1 404 Not Found
 ```
 
 ### `PUT /api/lessons/{lesson_id}/quizzes/{quiz_id}`
-Update a quiz for a lesson
+Update a quiz for a lesson. Can update the name and order.
 
 **Parameters:** 
 - lesson_id
@@ -226,7 +226,7 @@ HTTP/1.1 404 Not Found
 ## Questions for a Quiz
 
 ### `POST /api/lessons/{lesson_id}/quizzes/{quiz_id}/questions`
-Make a new question for a quiz of a lesson.
+Make a new question for a quiz of a lesson. Receives the text of the question.
 
 **Parameters:** 
 - lesson_id
@@ -292,7 +292,7 @@ HTTP/1.1 404 Not Found
 ```
 
 ### `PUT /api/lessons/{lesson_id}/quizzes/{quiz_id}/questions/{question_id}`
-Modify a question in a quiz.
+Modify a question in a quiz. Can update the text of the question.
 
 **Parameters:** 
 - lesson_id
