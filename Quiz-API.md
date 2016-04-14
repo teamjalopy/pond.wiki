@@ -131,11 +131,63 @@ HTTP/1.1 200 OK
         {
             "id": 1,
             "created_at": null,
-            "updated_at": null,
+            "updated_at": "just now",
             
         }
     ],
     "message": "The lesson has been updated."
+}
+```
+- **Case:** Not authenticated
+```
+HTTP/1.1 401 Unauthorized
+```
+- **Case:** Given lesson does not exist
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "status": "error",
+    "data": {},
+    "type": "InvalidLesson",
+    "message": "Lesson not found."
+}
+```
+- **Case:** Given quiz does not exist
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "status": "error",
+    "data": {},
+    "type": "InvalidQuiz",
+    "message": "Quiz not found."
+}
+```
+
+### `DELETE /api/lessons/{lesson_id}/quizzes/{quiz_id}`
+Remove a quiz for a lesson
+
+**Parameters:** 
+- lesson_id
+- quiz_id
+
+**Request:**
+- `Content-Type: application/json`
+- `Authorization: Bearer <token>`
+
+**Response:**
+- **Case:** Good Input
+```
+HTTP/1.1 200 OK
+```
+```json
+{
+    "status": "success",
+    "data": [],
+    "message": "The lesson has been deleted."
 }
 ```
 - **Case:** Not authenticated
