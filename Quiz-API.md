@@ -3,7 +3,7 @@
 ## Quizzes Collection for a Lesson
 
 ### `POST /api/lessons/{lesson_id}/quizzes`
-Creates a new quiz in the quizzes collection for a lesson
+Creates a new quiz in the quizzes collection for a lesson. Requires user authentication and a valid lesson id.
 
 **Parameters:** 
 - lesson_id
@@ -50,7 +50,7 @@ HTTP/1.1 404 Not Found
 ## Individual quizzes
 
 ### `GET /api/lessons/{lesson_id}/quizzes/{quiz_id}`
-Retrieves a specific quiz for a lesson
+Retrieves a specific quiz for a lesson. Requires authentication and valid lesson/quiz id's.
 
 **Parameters:** 
 - lesson_id
