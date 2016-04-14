@@ -9,6 +9,7 @@ Creates a new quiz in the quizzes collection for a lesson
 - `user_id` is either:
  - the related user's ID, or
  - the string `me`, for the token-bearing user
+- lesson_id
 
 **Request:**
 - `Content-Type: application/json`
@@ -47,6 +48,18 @@ HTTP/1.1 404 Not Found
     "data": {},
     "type": "InvalidUser",
     "message": "User not found."
+}
+```
+- **Case:** Given lesson does not exist
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "status": "error",
+    "data": {},
+    "type": "InvalidLesson",
+    "message": "Lesson not found."
 }
 ```
 ## Individual quizzes
