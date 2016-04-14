@@ -431,6 +431,28 @@ HTTP/1.1 200 OK
 }
 ```
 
+### `GET /api/lessons/{lesson_id}/quizzes/{quiz_id}/questions/{question_id}`
+Retrieve a question in a quiz.
+```
+HTTP/1.1 200 OK
+```
+```json
+{
+    "status": "success",
+    "data": [
+        {
+            "id": 1,
+            "quiz_id": 1,
+            "text": "What is the character that indicates a variable?",
+            "created_at": null,
+            "updated_at": null,
+            
+        }
+    ],
+    "message": "Here is the requested question."
+}
+```
+
 
 
 
