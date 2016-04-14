@@ -15,7 +15,7 @@ Creates a new quiz in the quizzes collection for a lesson. Requires user authent
 **Response:**
 - **Case:** Good Input
 ```
-HTTP/1.1 200 OK
+HTTP/1.1 201 Created
 ```
 ```json
 {
@@ -23,9 +23,8 @@ HTTP/1.1 200 OK
     "data": [
         {
             "id": 1,
-            "created_at": null,
-            "updated_at": null,
-            
+            "created_at": "0000-00-00 00:00:00",
+            "updated_at": "0000-00-00 00:00:00"
         }
     ],
     "message": "You have started a new quiz."
@@ -68,14 +67,11 @@ HTTP/1.1 200 OK
 ```json
 {
     "status": "success",
-    "data": [
-        {
+    "data": {
             "id": 1,
-            "created_at": null,
-            "updated_at": null,
-            
-        }
-    ],
+            "created_at": "0000-00-00 00:00:00",
+            "updated_at": "0000-00-00 00:00:00"
+    },
     "message": "Here is the requested quiz."
 }
 ```
@@ -127,14 +123,11 @@ HTTP/1.1 200 OK
 ```json
 {
     "status": "success",
-    "data": [
-        {
+    "data": {
             "id": 1,
-            "created_at": null,
-            "updated_at": "just now",
-            
-        }
-    ],
+            "created_at": "0000-00-00 00:00:00",
+            "updated_at": "0000-00-00 00:00:00"
+    },
     "message": "The lesson has been updated."
 }
 ```
@@ -457,4 +450,3 @@ HTTP/1.1 200 OK
 
 
  
-
