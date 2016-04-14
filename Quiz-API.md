@@ -117,7 +117,7 @@ HTTP/1.1 200 OK
             "quiz_id":1,
             "text":"What is the square root of infinity?",
             "created_at": null,
-            "updated_at": "null",
+            "updated_at": null,
             
         }
     ],
