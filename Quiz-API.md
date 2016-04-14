@@ -95,6 +95,18 @@ HTTP/1.1 404 Not Found
     "message": "Lesson not found."
 }
 ```
+- **Case:** Given quiz does not exist
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "status": "error",
+    "data": {},
+    "type": "InvalidQuiz",
+    "message": "Quiz not found."
+}
+```
 
 
 
