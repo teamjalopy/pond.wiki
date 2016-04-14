@@ -51,6 +51,14 @@ HTTP/1.1 404 Not Found
 
 ### `GET /api/lessons/{lesson_id}/quizzes/{quiz_id}`
 Retrieves a specific quiz for a lesson
+**Parameters:** 
+- lesson_id
+
+**Request:**
+- `Content-Type: application/json`
+- `Authorization: Bearer <token>`
+**Response:**
+- **Case:** Good Input
 ```
 HTTP/1.1 200 OK
 ```
@@ -66,6 +74,23 @@ HTTP/1.1 200 OK
         }
     ],
     "message": "Here is the quiz."
+}
+```
+```
+- **Case:** Not authenticated
+```
+HTTP/1.1 401 Unauthorized
+```
+- **Case:** Given lesson does not exist
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "status": "error",
+    "data": {},
+    "type": "InvalidLesson",
+    "message": "Lesson not found."
 }
 ```
 ### `PUT /api/lessons/{lesson_id}/quizzes/{quiz_id}`
