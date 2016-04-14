@@ -6,9 +6,7 @@
 Creates a new quiz in the quizzes collection for a lesson
 
 **Parameters:** 
-- `user_id` is either:
- - the related user's ID, or
- - the string `me`, for the token-bearing user
+- `user_id` is the string `me`, for the token-bearing user
 - lesson_id
 
 **Request:**
