@@ -89,7 +89,7 @@ HTTP/1.1 200 OK
     "message": "The quiz has been updated."
 }
 ```
-### `DELETE /api/lessons/{lesson_id}/quizzes/{quiz_id}
+### `DELETE /api/lessons/{lesson_id}/quizzes/{quiz_id}`
 Delete a specific quiz.
 ```
 HTTP/1.1 200 OK
@@ -101,6 +101,30 @@ HTTP/1.1 200 OK
     "message": "The quiz has been deleted."
 }
 ```
+
+## Questions for a quiz
+### `POST /api/lessons/{lesson_id}/quizzes/{quiz_id}/questions/{question_id}`
+Create a new question for a quiz.
+```
+HTTP/1.1 200 OK
+```
+```json
+{
+    "status": "success",
+    "data": [
+        {
+            "id": 1,
+            "quiz_id":1,
+            "text":"What is the square root of infinity?",
+            "created_at": null,
+            "updated_at": "null",
+            
+        }
+    ],
+    "message": "The question has been added."
+}
+```
+
 
  
 
