@@ -11,6 +11,12 @@ Creates a new quiz in the quizzes collection for a lesson. Requires user authent
 **Request:**
 - `Content-Type: application/json`
 - `Authorization: Bearer <token>`
+```json
+{
+    "name":"Quzzical",
+    "order":1
+}
+```
 
 **Response:**
 - **Case:** Good Input
@@ -116,7 +122,8 @@ Update a quiz for a lesson
 - `Authorization: Bearer <token>`
 ```json
 {
-    "updated_at":"just now"
+    "name":"Quizlet",
+    "order":2
 }
 ```
 
