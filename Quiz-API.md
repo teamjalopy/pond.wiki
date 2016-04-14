@@ -6,7 +6,6 @@
 Creates a new quiz in the quizzes collection for a lesson
 
 **Parameters:** 
-- `user_id` is the string `me`, for the token-bearing user
 - lesson_id
 
 **Request:**
@@ -35,18 +34,6 @@ HTTP/1.1 200 OK
 - **Case:** Not authenticated
 ```
 HTTP/1.1 401 Unauthorized
-```
-- **Case:** Given user does not exist
-```
-HTTP/1.1 404 Not Found
-```
-```json
-{
-    "status": "error",
-    "data": {},
-    "type": "InvalidUser",
-    "message": "User not found."
-}
 ```
 - **Case:** Given lesson does not exist
 ```
