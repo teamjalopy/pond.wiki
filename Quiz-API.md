@@ -114,6 +114,11 @@ Update a quiz for a lesson
 **Request:**
 - `Content-Type: application/json`
 - `Authorization: Bearer <token>`
+```json
+{
+    "updated_at":"just now"
+}
+```
 
 **Response:**
 - **Case:** Good Input
@@ -179,7 +184,7 @@ HTTP/1.1 200 OK
 ```json
 {
     "status": "success",
-    "data": [],
+    "data": {},
     "message": "The lesson has been deleted."
 }
 ```
@@ -223,6 +228,11 @@ Make a new question for a quiz of a lesson.
 **Request:**
 - `Content-Type: application/json`
 - `Authorization: Bearer <token>`
+```json
+{
+    "text": "What is the square root of infinity?"
+}
+```
 
 **Response:**
 - **Case:** Good Input
@@ -238,7 +248,7 @@ HTTP/1.1 200 OK
             "quiz_id": 1,
             "text": "What is the square root of infinity?",
             "created_at": null,
-            "updated_at": null,
+            "updated_at": null
             
         }
     ],
@@ -286,6 +296,12 @@ Modify a question in a quiz.
 - `Content-Type: application/json`
 - `Authorization: Bearer <token>`
 
+```json
+{
+    "text": "What is the character that indicates a variable?"
+}
+```
+
 **Response:**
 - **Case:** Good Input
 ```
@@ -300,7 +316,7 @@ HTTP/1.1 200 OK
             "quiz_id": 1,
             "text": "What is the character that indicates a variable?",
             "created_at": null,
-            "updated_at": "just now",
+            "updated_at": "just now"
             
         }
     ],
@@ -358,7 +374,7 @@ HTTP/1.1 200 OK
 ```json
 {
     "status": "success",
-    "data": [],
+    "data": {},
     "message": "The question has been deleted."
 }
 ```
@@ -377,7 +393,7 @@ HTTP/1.1 200 OK
             "quiz_id": 1,
             "text": "What is the character that indicates a variable?",
             "created_at": null,
-            "updated_at": null,
+            "updated_at": null
             
         }
     ],
