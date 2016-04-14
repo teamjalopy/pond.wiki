@@ -89,6 +89,18 @@ HTTP/1.1 200 OK
     "message": "The quiz has been updated."
 }
 ```
+### `DELETE /api/lessons/{lesson_id}/quizzes/{quiz_id}
+Delete a specific quiz.
+```
+HTTP/1.1 200 OK
+```
+```json
+{
+    "status": "success",
+    "data": [],
+    "message": "The quiz has been deleted."
+}
+```
 
  
 
