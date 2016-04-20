@@ -13,7 +13,10 @@ Creates a new article as part of the modules of a lesson.
 - `Authorization: Bearer <token>`
 ```json
 {
-  
+  "name":"Article One",
+  "order":1,
+  "text":"This is the text of the article.",
+  "description":"I am describing the description."
 }
 ```
 
@@ -28,8 +31,12 @@ HTTP/1.1 201 Created
     "data": [
         {
             "id": 1,
+            "name":"Article One",
+            "order": 2,
             "created_at": "0000-00-00 00:00:00",
-            "updated_at": "0000-00-00 00:00:00"
+            "updated_at": "0000-00-00 00:00:00",
+            "text":"This is the text of the article.",
+            "description":"I am describing the description of the article."
         }
     ],
     "message": "You have started a new article."
@@ -49,5 +56,66 @@ HTTP/1.1 404 Not Found
     "data": {},
     "type": "InvalidLesson",
     "message": "Lesson not found."
+}
+```
+### `GET /api/lessons/{lesson_id}/articles/{article_id}`
+Retrieve an article for a lesson. 
+
+**Parameters:** 
+- lesson_id
+- article_id
+
+**Request:**
+- `Content-Type: application/json`
+- `Authorization: Bearer <token>`
+
+**Response:**
+- **Case:** Good Input
+```
+HTTP/1.1 201 Created
+```
+```json
+{
+    "status": "success",
+    "data": [
+        {
+            "id": 1,
+            "name":"Article One",
+            "order": 2,
+            "created_at": "0000-00-00 00:00:00",
+            "updated_at": "0000-00-00 00:00:00",
+            "text":"This is the text of the article.",
+            "description":"I am describing the description of the article."
+        }
+    ],
+    "message": "Here is the requested article."
+}
+```
+- **Case:** Not authenticated
+```
+HTTP/1.1 401 Unauthorized
+```
+- **Case:** Given lesson does not exist
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "status": "error",
+    "data": {},
+    "type": "InvalidLesson",
+    "message": "Lesson not found."
+}
+```
+- **Case:** Given article does not exist
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "status": "error",
+    "data": {},
+    "type": "InvalidArticle",
+    "message": "Article not found."
 }
 ```
