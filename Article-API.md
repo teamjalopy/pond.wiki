@@ -1,6 +1,6 @@
 # API Endpoints
 
-## Articles Collection for a Lesson
+## Articles for a Lesson
 
 ### `POST /api/lessons/{lesson_id}/modules`
 Creates a new article as part of the modules of a lesson.
@@ -127,7 +127,7 @@ HTTP/1.1 404 Not Found
 ```
 
 ### `DELETE /api/lessons/{lesson_id}/modules/{module_id}`
-Remove an article for a lesson.
+Remove an article from a lesson.
 
 **Parameters:** 
 - lesson_id
