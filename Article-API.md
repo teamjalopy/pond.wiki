@@ -2,7 +2,7 @@
 
 ## Articles Collection for a Lesson
 
-### `POST /api/lessons/{lesson_id}/articles`
+### `POST /api/lessons/{lesson_id}/modules`
 Creates a new article as part of the modules of a lesson.
 
 **Parameters:** 
@@ -13,8 +13,8 @@ Creates a new article as part of the modules of a lesson.
 - `Authorization: Bearer <token>`
 ```json
 {
+  "type":"article",
   "name":"Article One",
-  "order":1,
   "text":"This is the text of the article.",
   "description":"I am describing the description."
 }
@@ -30,13 +30,16 @@ HTTP/1.1 201 Created
     "status": "success",
     "data": [
         {
-            "id": 1,
-            "name":"Article One",
-            "order": 2,
+            "lesson_id": 1,
             "created_at": "0000-00-00 00:00:00",
             "updated_at": "0000-00-00 00:00:00",
-            "text":"This is the text of the article.",
-            "description":"I am describing the description of the article."
+            "id": 1,
+            "content":{
+                         "name":"Article One",
+                         "order": 2,
+                         "text":"This is the text of the article.",
+                         "description":"I am describing the description of the article."
+                      }
         }
     ],
     "message": "You have started a new article."
@@ -58,12 +61,12 @@ HTTP/1.1 404 Not Found
     "message": "Lesson not found."
 }
 ```
-### `GET /api/lessons/{lesson_id}/articles/{article_id}`
+### `GET /api/lessons/{lesson_id}/modules/{module_id}`
 Retrieve an article for a lesson. 
 
 **Parameters:** 
 - lesson_id
-- article_id
+- module_id
 
 **Request:**
 - `Content-Type: application/json`
@@ -79,13 +82,16 @@ HTTP/1.1 201 Created
     "status": "success",
     "data": [
         {
-            "id": 1,
-            "name":"Article One",
-            "order": 2,
+            "lesson_id": 1,
             "created_at": "0000-00-00 00:00:00",
             "updated_at": "0000-00-00 00:00:00",
-            "text":"This is the text of the article.",
-            "description":"I am describing the description of the article."
+            "id": 1,
+            "content":{
+                         "name":"Article One",
+                         "order": 2,
+                         "text":"This is the text of the article.",
+                         "description":"I am describing the description of the article."
+                      }
         }
     ],
     "message": "Here is the requested article."
