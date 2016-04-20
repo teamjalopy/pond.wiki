@@ -42,7 +42,7 @@ HTTP/1.1 201 Created
                       }
         }
     ],
-    "message": "You have started a new article."
+    "message": "Successfully created a new article."
 }
 ```
 - **Case:** Not authenticated
