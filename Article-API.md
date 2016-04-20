@@ -145,7 +145,7 @@ HTTP/1.1 201 Trashed
 ```json
 {
     "status": "success",
-    "data": {}
+    "data": {},
     "message": "The article has been deleted."
 }
 ```
