@@ -200,7 +200,7 @@ Modify an article of a lesson.
 **Response:**
 - **Case:** Good Input
 ```
-HTTP/1.1 201 Created
+HTTP/1.1 201 Updated
 ```
 ```json
 {
