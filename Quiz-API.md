@@ -520,6 +520,68 @@ HTTP/1.1 404 Not Found
     "message": "Question not found."
 }
 ```
+### `GET /api/lessons/{lesson_id}/quizzes/{module_id}/questions`
+Retrieve all questions in a quiz.
+
+**Parameters:** 
+- lesson_id
+- module_id
+
+**Request:**
+- `Content-Type: application/json`
+- `Authorization: Bearer <token>`
+
+**Response:**
+- **Case:** Good Input
+```
+HTTP/1.1 200 OK
+```
+```json
+{
+    "status": "success",
+    "data": [
+        {
+            "id": 1,
+            "quiz_id": 1,
+            "text": "What is the character that indicates a variable?",
+            "created_at": "0000-00-00",
+            "updated_at": "0000-00-00"
+            
+        }
+    ],
+    "message": "Here are the questions."
+}
+```
+- **Case:** Not authenticated
+```
+HTTP/1.1 401 Unauthorized
+```
+- **Case:** Given lesson does not exist
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "status": "error",
+    "data": {},
+    "type": "InvalidLesson",
+    "message": "Lesson not found."
+}
+```
+- **Case:** Given quiz does not exist
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "status": "error",
+    "data": {},
+    "type": "InvalidQuiz",
+    "message": "Quiz not found."
+}
+```
+
+
 
 
 
