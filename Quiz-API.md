@@ -1,236 +1,13 @@
 # API Endpoints
 
-## Quizzes Collection for a Lesson
-
-### `POST /api/lessons/{lesson_id}/quizzes`
-Creates a new quiz in the quizzes collection for a lesson. Requires user authentication and a valid lesson id. Receives "name" and "order" that are inherited from the modules table.
-
-**Parameters:** 
-- lesson_id
-
-**Request:**
-- `Content-Type: application/json`
-- `Authorization: Bearer <token>`
-```json
-{
-    "name":"Quzzical",
-    "order":1
-}
-```
-
-**Response:**
-- **Case:** Good Input
-```
-HTTP/1.1 201 Created
-```
-```json
-{
-    "status": "success",
-    "data": [
-        {
-            "id": 1,
-            "created_at": "0000-00-00 00:00:00",
-            "updated_at": "0000-00-00 00:00:00"
-        }
-    ],
-    "message": "You have started a new quiz."
-}
-```
-- **Case:** Not authenticated
-```
-HTTP/1.1 401 Unauthorized
-```
-- **Case:** Given lesson does not exist
-```
-HTTP/1.1 404 Not Found
-```
-```json
-{
-    "status": "error",
-    "data": {},
-    "type": "InvalidLesson",
-    "message": "Lesson not found."
-}
-```
-## Individual quizzes
-
-### `GET /api/lessons/{lesson_id}/quizzes/{quiz_id}`
-Retrieves a specific quiz for a lesson. Requires authentication and valid lesson/quiz id's.
-
-**Parameters:** 
-- lesson_id
-- quiz_id
-
-**Request:**
-- `Content-Type: application/json`
-- `Authorization: Bearer <token>`
-
-**Response:**
-- **Case:** Good Input
-```
-HTTP/1.1 200 OK
-```
-```json
-{
-    "status": "success",
-    "data": {
-            "id": 1,
-            "created_at": "0000-00-00 00:00:00",
-            "updated_at": "0000-00-00 00:00:00"
-    },
-    "message": "Here is the requested quiz."
-}
-```
-- **Case:** Not authenticated
-```
-HTTP/1.1 401 Unauthorized
-```
-- **Case:** Given lesson does not exist
-```
-HTTP/1.1 404 Not Found
-```
-```json
-{
-    "status": "error",
-    "data": {},
-    "type": "InvalidLesson",
-    "message": "Lesson not found."
-}
-```
-- **Case:** Given quiz does not exist
-```
-HTTP/1.1 404 Not Found
-```
-```json
-{
-    "status": "error",
-    "data": {},
-    "type": "InvalidQuiz",
-    "message": "Quiz not found."
-}
-```
-
-### `PUT /api/lessons/{lesson_id}/quizzes/{quiz_id}`
-Update a quiz for a lesson. Can update the name and order.
-
-**Parameters:** 
-- lesson_id
-- quiz_id
-
-**Request:**
-- `Content-Type: application/json`
-- `Authorization: Bearer <token>`
-```json
-{
-    "name":"Quizlet",
-    "order":2
-}
-```
-
-**Response:**
-- **Case:** Good Input
-```
-HTTP/1.1 200 OK
-```
-```json
-{
-    "status": "success",
-    "data": {
-            "id": 1,
-            "created_at": "0000-00-00 00:00:00",
-            "updated_at": "0000-00-00 00:00:00"
-    },
-    "message": "The lesson has been updated."
-}
-```
-- **Case:** Not authenticated
-```
-HTTP/1.1 401 Unauthorized
-```
-- **Case:** Given lesson does not exist
-```
-HTTP/1.1 404 Not Found
-```
-```json
-{
-    "status": "error",
-    "data": {},
-    "type": "InvalidLesson",
-    "message": "Lesson not found."
-}
-```
-- **Case:** Given quiz does not exist
-```
-HTTP/1.1 404 Not Found
-```
-```json
-{
-    "status": "error",
-    "data": {},
-    "type": "InvalidQuiz",
-    "message": "Quiz not found."
-}
-```
-
-### `DELETE /api/lessons/{lesson_id}/quizzes/{quiz_id}`
-Remove a quiz for a lesson
-
-**Parameters:** 
-- lesson_id
-- quiz_id
-
-**Request:**
-- `Content-Type: application/json`
-- `Authorization: Bearer <token>`
-
-**Response:**
-- **Case:** Good Input
-```
-HTTP/1.1 200 OK
-```
-```json
-{
-    "status": "success",
-    "data": {},
-    "message": "The lesson has been deleted."
-}
-```
-- **Case:** Not authenticated
-```
-HTTP/1.1 401 Unauthorized
-```
-- **Case:** Given lesson does not exist
-```
-HTTP/1.1 404 Not Found
-```
-```json
-{
-    "status": "error",
-    "data": {},
-    "type": "InvalidLesson",
-    "message": "Lesson not found."
-}
-```
-- **Case:** Given quiz does not exist
-```
-HTTP/1.1 404 Not Found
-```
-```json
-{
-    "status": "error",
-    "data": {},
-    "type": "InvalidQuiz",
-    "message": "Quiz not found."
-}
-```
 ## Questions for a Quiz
 
-### `POST /api/lessons/{lesson_id}/quizzes/{quiz_id}/questions`
+### `POST /api/lessons/{lesson_id}/quizzes/{module_id}/questions`
 Make a new question for a quiz of a lesson. Receives the text of the question.
 
 **Parameters:** 
 - lesson_id
-- quiz_id
+- module_id
 
 **Request:**
 - `Content-Type: application/json`
@@ -254,12 +31,12 @@ HTTP/1.1 200 OK
             "id": 1,
             "quiz_id": 1,
             "text": "What is the square root of infinity?",
-            "created_at": null,
-            "updated_at": null
+            "created_at": "0000-00-00",
+            "updated_at": "0000-00-00"
             
         }
     ],
-    "message": "Added a new question."
+    "message": "Question successfully created."
 }
 ```
 - **Case:** Not authenticated
@@ -291,12 +68,12 @@ HTTP/1.1 404 Not Found
 }
 ```
 
-### `PUT /api/lessons/{lesson_id}/quizzes/{quiz_id}/questions/{question_id}`
+### `PUT /api/lessons/{lesson_id}/quizzes/{module_id}/questions/{question_id}`
 Modify a question in a quiz. Can update the text of the question.
 
 **Parameters:** 
 - lesson_id
-- quiz_id
+- module_id
 - question_id
 
 **Request:**
@@ -322,12 +99,12 @@ HTTP/1.1 200 OK
             "id": 1,
             "quiz_id": 1,
             "text": "What is the character that indicates a variable?",
-            "created_at": null,
+            "created_at": "0000-00-00",
             "updated_at": "just now"
             
         }
     ],
-    "message": "The question has been changed."
+    "message": "Question successfully updated."
 }
 ```
 - **Case:** Not authenticated
@@ -372,9 +149,20 @@ HTTP/1.1 404 Not Found
 }
 ```
 
-### `DELETE /api/lessons/{lesson_id}/quizzes/{quiz_id}/questions/{question_id}`
+### `DELETE /api/lessons/{lesson_id}/quizzes/{module_id}/questions/{question_id}`
 Remove a question in a quiz.
 
+**Parameters:** 
+- lesson_id
+- module_id
+- question_id
+
+**Request:**
+- `Content-Type: application/json`
+- `Authorization: Bearer <token>`
+
+**Response:**
+- **Case:** Good Input
 ```
 HTTP/1.1 200 OK
 ```
@@ -382,12 +170,65 @@ HTTP/1.1 200 OK
 {
     "status": "success",
     "data": {},
-    "message": "The question has been deleted."
+    "message": "Question successfully deleted."
+}
+```
+- **Case:** Not authenticated
+```
+HTTP/1.1 401 Unauthorized
+```
+- **Case:** Given lesson does not exist
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "status": "error",
+    "data": {},
+    "type": "InvalidLesson",
+    "message": "Lesson not found."
+}
+```
+- **Case:** Given quiz does not exist
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "status": "error",
+    "data": {},
+    "type": "InvalidQuiz",
+    "message": "Quiz not found."
 }
 ```
 
-### `GET /api/lessons/{lesson_id}/quizzes/{quiz_id}/questions/{question_id}`
+- **Case:** Given question does not exist
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "status": "error",
+    "data": {},
+    "type": "InvalidQuestion",
+    "message": "Question not found."
+}
+```
+
+### `GET /api/lessons/{lesson_id}/quizzes/{module_id}/questions/{question_id}`
 Retrieve a question in a quiz.
+
+**Parameters:** 
+- lesson_id
+- module_id
+- question_id
+
+**Request:**
+- `Content-Type: application/json`
+- `Authorization: Bearer <token>`
+
+**Response:**
+- **Case:** Good Input
 ```
 HTTP/1.1 200 OK
 ```
@@ -399,12 +240,53 @@ HTTP/1.1 200 OK
             "id": 1,
             "quiz_id": 1,
             "text": "What is the character that indicates a variable?",
-            "created_at": null,
-            "updated_at": null
+            "created_at": "0000-00-00",
+            "updated_at": "0000-00-00"
             
         }
     ],
     "message": "Here is the requested question."
+}
+```
+- **Case:** Not authenticated
+```
+HTTP/1.1 401 Unauthorized
+```
+- **Case:** Given lesson does not exist
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "status": "error",
+    "data": {},
+    "type": "InvalidLesson",
+    "message": "Lesson not found."
+}
+```
+- **Case:** Given quiz does not exist
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "status": "error",
+    "data": {},
+    "type": "InvalidQuiz",
+    "message": "Quiz not found."
+}
+```
+
+- **Case:** Given question does not exist
+```
+HTTP/1.1 404 Not Found
+```
+```json
+{
+    "status": "error",
+    "data": {},
+    "type": "InvalidQuestion",
+    "message": "Question not found."
 }
 ```
 
