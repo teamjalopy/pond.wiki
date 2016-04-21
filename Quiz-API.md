@@ -180,7 +180,7 @@ HTTP/1.1 404 Not Found
 }
 ```
 ### `DELETE /api/lessons/{lesson_id}/modules/{module_id}`
-Remove a question in a quiz.
+Remove a module/quiz from a lesson.
 
 **Parameters:** 
 - lesson_id
