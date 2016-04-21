@@ -179,7 +179,7 @@ HTTP/1.1 404 Not Found
     "message": "Quiz not found."
 }
 ```
-### `DELETE /api/lessons/{lesson_id}/modules/{module_id}
+### `DELETE /api/lessons/{lesson_id}/modules/{module_id}`
 Remove a question in a quiz.
 
 **Parameters:** 
